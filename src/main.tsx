@@ -1,10 +1,19 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, type Root } from "react-dom/client";
 import { App } from "./app/App";
 import "./styles.css";
 
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+declare global {
+  interface Window {
+    __backgroundUiProRoot?: Root;
+  }
+}
+
+const container = document.getElementById("root");
+
+if (!container) {
+  throw new Error("Root element #root was not found.");
+}
+
+window.__backgroundUiProRoot ??= createRoot(container);
+
+window.__backgroundUiProRoot.render(<App />);

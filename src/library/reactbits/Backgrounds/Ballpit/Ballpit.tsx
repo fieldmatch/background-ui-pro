@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { gsap } from 'gsap';
 import { Observer } from 'gsap/Observer';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   ACESFilmicToneMapping,
   AmbientLight,
@@ -112,9 +112,25 @@ class X {
     } else {
       console.error('Three: Missing canvas or id parameter');
     }
-    this.canvas!.style.display = 'block';
+    if (!this.canvas) {
+      throw new Error('Ballpit requires a valid canvas element.');
+    }
+    this.canvas.style.display = 'block';
+    const contextAttributes: WebGLContextAttributes = {
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    };
+    const context =
+      this.canvas.getContext('webgl2', contextAttributes) ??
+      this.canvas.getContext('webgl', contextAttributes);
+    if (!context) {
+      throw new Error('Ballpit could not create a WebGL context.');
+    }
+    patchShaderPrecisionFallback(context);
     const rendererOptions: WebGLRendererParameters = {
       canvas: this.canvas,
+      context: context as WebGLRenderingContext,
       powerPreference: 'high-performance',
       ...(this.#config.rendererOptions ?? {})
     };
@@ -279,7 +295,6 @@ class X {
     this.clear();
     this.#postprocessing?.dispose();
     this.renderer.dispose();
-    this.renderer.forceContextLoss();
     this.isDisposed = true;
   }
 
@@ -289,6 +304,21 @@ class X {
     this.#intersectionObserver?.disconnect();
     document.removeEventListener('visibilitychange', this.#onVisibilityChange.bind(this));
   }
+}
+
+function patchShaderPrecisionFallback(context: WebGLRenderingContext | WebGL2RenderingContext) {
+  const originalGetShaderPrecisionFormat = context.getShaderPrecisionFormat.bind(context);
+
+  context.getShaderPrecisionFormat = ((shaderType: number, precisionType: number) => {
+    return (
+      originalGetShaderPrecisionFormat(shaderType, precisionType) ??
+      ({
+        rangeMin: 127,
+        rangeMax: 127,
+        precision: precisionType === context.LOW_FLOAT ? 10 : 23
+      } as WebGLShaderPrecisionFormat)
+    );
+  }) as typeof context.getShaderPrecisionFormat;
 }
 
 interface WConfig {
@@ -432,7 +462,7 @@ class Y extends MeshPhysicalMaterial {
     thicknessPower: { value: 2 },
     thicknessScale: { value: 10 }
   };
-  defines: { USE_UV: string };
+  defines: { USE_UV: string; };
 
   constructor(params: any) {
     super(params);
@@ -542,10 +572,18 @@ function createPointerData(options: Partial<PointerData> & { domElement: HTMLEle
       document.body.addEventListener('pointerleave', onPointerLeave as EventListener);
       document.body.addEventListener('click', onPointerClick as EventListener);
 
-      document.body.addEventListener('touchstart', onTouchStart as EventListener, { passive: false });
-      document.body.addEventListener('touchmove', onTouchMove as EventListener, { passive: false });
-      document.body.addEventListener('touchend', onTouchEnd as EventListener, { passive: false });
-      document.body.addEventListener('touchcancel', onTouchEnd as EventListener, { passive: false });
+      document.body.addEventListener('touchstart', onTouchStart as EventListener, {
+        passive: false
+      });
+      document.body.addEventListener('touchmove', onTouchMove as EventListener, {
+        passive: false
+      });
+      document.body.addEventListener('touchend', onTouchEnd as EventListener, {
+        passive: false
+      });
+      document.body.addEventListener('touchcancel', onTouchEnd as EventListener, {
+        passive: false
+      });
       globalPointerActive = true;
     }
   }
@@ -671,18 +709,6 @@ function isInside(rect: DOMRect) {
     pointerPosition.y <= rect.top + rect.height
   );
 }
-
-const { randFloat, randFloatSpread } = MathUtils;
-const F = new Vector3();
-const I = new Vector3();
-const O = new Vector3();
-const V = new Vector3();
-const B = new Vector3();
-const N = new Vector3();
-const _ = new Vector3();
-const j = new Vector3();
-const H = new Vector3();
-const T = new Vector3();
 
 class Z extends InstancedMesh {
   config: typeof XConfig;
@@ -857,51 +883,29 @@ interface BallpitProps {
 const Ballpit: React.FC<BallpitProps> = ({ className = '', followCursor = true, ...props }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const spheresInstanceRef = useRef<CreateBallpitReturn | null>(null);
-  const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
-    const probeCanvas = document.createElement('canvas');
-    const probeContext =
-      probeCanvas.getContext('webgl2') ||
-      probeCanvas.getContext('webgl') ||
-      probeCanvas.getContext('experimental-webgl');
-    if (!probeContext) {
-      setWebglUnavailable(true);
-      return;
-    }
 
     try {
       spheresInstanceRef.current = createBallpit(canvas, {
         followCursor,
         ...props
       });
-      setWebglUnavailable(false);
     } catch (error) {
-      console.warn('Ballpit preview disabled because WebGL initialization failed.', error);
-      setWebglUnavailable(true);
+      console.error('Ballpit failed to initialize', error);
     }
 
     return () => {
       if (spheresInstanceRef.current) {
         spheresInstanceRef.current.dispose();
-        spheresInstanceRef.current = null;
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (webglUnavailable) {
-    return (
-      <div className={`ballpit-fallback ${className}`}>
-        <span>Ballpit requires an available WebGL context.</span>
-      </div>
-    );
-  }
-
-  return <canvas className={className} ref={canvasRef} style={{ width: '100%', height: '100%' }} />;
+  return <canvas className={`${className} w-full h-full`} ref={canvasRef} />;
 };
 
 export default Ballpit;

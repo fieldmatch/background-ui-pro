@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Hexagons } from "../../library/backgrounds/local/Hexagons";
 import { ControlPanel } from "../../components/preview/ControlPanel";
 import { hexagonsControls } from "./controls";
+import type { ControlValue } from "../../catalog/types";
 
 export function HexagonsPreview() {
-  const [values, setValues] = useState<Record<string, string | number | boolean>>(
+  const [values, setValues] = useState<Record<string, ControlValue>>(
     Object.fromEntries(hexagonsControls.map((control) => [control.key, control.defaultValue])),
   );
 

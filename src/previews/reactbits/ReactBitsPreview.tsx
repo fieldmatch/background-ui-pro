@@ -9,8 +9,10 @@ import {
   type ReactNode,
 } from "react";
 import type { ControlDefinition } from "../../catalog/types";
+import type { ControlValue } from "../../catalog/types";
 import { ControlPanel } from "../../components/preview/ControlPanel";
 import cardModelUrl from "../../library/reactbits/Components/Lanyard/card.glb";
+import { premiumControlSpecs } from "./premiumControlSpecs";
 
 type LoadedModule = {
   default: ComponentType<any>;
@@ -110,7 +112,7 @@ const inferControls = (
     }
   }
 
-  return [...inferred, ...defaultControls[stage]];
+  return inferred;
 };
 
 const defaultControls: Record<NonNullable<PreviewConfig["stage"]>, ControlDefinition[]> = {
@@ -138,7 +140,7 @@ const defaultControls: Record<NonNullable<PreviewConfig["stage"]>, ControlDefini
 
 const mergePreviewValues = (
   props: Record<string, unknown>,
-  values: Record<string, string | number | boolean>,
+  values: Record<string, ControlValue>,
 ) => {
   const next = { ...props };
 
@@ -149,6 +151,14 @@ const mergePreviewValues = (
 
   return next;
 };
+
+function renderFluidGlass(Component: ComponentType<any>, props: Record<string, unknown>) {
+  return (
+    <div className="fluid-glass-preview">
+      <Component key={JSON.stringify(props)} {...props} />
+    </div>
+  );
+}
 
 const componentProps: Record<string, Record<string, unknown>> = {
   "animated-content": { children: <div className="sample-panel">Animated content block</div> },
@@ -378,7 +388,12 @@ export const reactBitsConfigs: Record<string, PreviewConfig> = {
     ],
   },
   "flowing-menu": { load: () => import("../../library/reactbits/Components/FlowingMenu/FlowingMenu"), props: componentProps["flowing-menu"], stage: "wide" },
-  "fluid-glass": { load: () => import("../../library/reactbits/Components/FluidGlass/FluidGlass"), props: { mode: "lens" }, stage: "content" },
+  "fluid-glass": {
+    load: () => import("../../library/reactbits/Components/FluidGlass/FluidGlass"),
+    props: { mode: "lens" },
+    stage: "wide",
+    render: renderFluidGlass,
+  },
   folder: { load: () => import("../../library/reactbits/Components/Folder/Folder"), stage: "content" },
   "glass-icons": { load: () => import("../../library/reactbits/Components/GlassIcons/GlassIcons"), props: componentProps["glass-icons"], stage: "content" },
   "glass-surface": { load: () => import("../../library/reactbits/Components/GlassSurface/GlassSurface"), props: componentProps["glass-surface"], stage: "content" },
@@ -426,12 +441,12 @@ export function makeReactBitsPreview(id: string) {
 
   return function ReactBitsPreview() {
     const stage = config.stage ?? "content";
-    const controls = config.controls ?? inferControls(config.props ?? {}, stage);
+    const controls = premiumControlSpecs[id] ?? config.controls ?? inferControls(config.props ?? {}, stage);
     const initialValues = useMemo(
       () => Object.fromEntries(controls.map((control) => [control.key, control.defaultValue])),
       [controls],
     );
-    const [values, setValues] = useState<Record<string, string | number | boolean>>(initialValues);
+    const [values, setValues] = useState<Record<string, ControlValue>>(initialValues);
     const props = mergePreviewValues(config.props ?? {}, values);
     const previewScale = Number(values.previewScale ?? 1);
     const style = {

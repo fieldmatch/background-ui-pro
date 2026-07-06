@@ -34,7 +34,24 @@ export type ControlDefinition =
       key: string;
       label: string;
       defaultValue: string;
+    }
+  | {
+      kind: "select";
+      key: string;
+      label: string;
+      defaultValue: string;
+      options: Array<string | { value: string; label: string }>;
+    }
+  | {
+      kind: "colorArray";
+      key: string;
+      label: string;
+      defaultValue: string[];
+      minItems?: number;
+      maxItems?: number;
     };
+
+export type ControlValue = string | number | boolean | string[];
 
 export type CatalogCategory =
   | "backgrounds"

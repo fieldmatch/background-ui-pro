@@ -1,4 +1,4 @@
-import type { CatalogCategory, CatalogItem } from "./types";
+import type { CatalogCategory, CatalogItem, CatalogStatus } from "./types";
 import { DatalinesPreview } from "../previews/backgrounds/DatalinesPreview";
 import { HexagonsPreview } from "../previews/backgrounds/HexagonsPreview";
 import { HolographicTerrainPreview } from "../previews/backgrounds/HolographicTerrainPreview";
@@ -8,6 +8,7 @@ import {
   holographicControls,
 } from "../previews/backgrounds/controls";
 import { makeReactBitsPreview, reactBitsConfigs } from "../previews/reactbits/ReactBitsPreview";
+import { premiumReviewMetadata } from "./premiumReviewMetadata";
 
 type SourceRow = {
   name: string;
@@ -179,12 +180,60 @@ const sourceRows: SourceRow[] = ([
 }));
 
 const importedIds = new Set(localItems.map((item) => item.id));
+const locallyFixedRuntimeIssues = new Set(["fluid-glass"]);
+
+function getImportedStatus(id: string, isImported: boolean, hasPath: boolean): CatalogStatus {
+  if (!isImported) return hasPath ? "needs-review" : "missing-demo";
+
+  const review = premiumReviewMetadata[id];
+  if (!review) return "needs-review";
+  if (
+    (review.runtimeStatus.includes("error") || review.integrationStatus.includes("error")) &&
+    !locallyFixedRuntimeIssues.has(id)
+  ) {
+    return "render-error";
+  }
+  if (
+    review.runtimeStatus === "passes" &&
+    review.integrationStatus === "working-local" &&
+    review.browserReviewStatus === "passes"
+  ) {
+    return "ready";
+  }
+  return "needs-review";
+}
+
+function getImportedNotes(id: string, isImported: boolean, hasPath: boolean) {
+  if (!isImported) {
+    return hasPath
+      ? "Registered from animation-sources.md. Code preview has not been imported yet."
+      : "Registered from animation-sources.md, but the source link was unavailable.";
+  }
+
+  const review = premiumReviewMetadata[id];
+  const base = "Imported from ReactBits src/ts-default and rendered through the catalog preview harness.";
+  if (!review) return `${base} No review metadata was found; keep this item in review.`;
+  const localFix =
+    id === "fluid-glass"
+      ? "Local fix: copied required /assets/demo/*.webp assets and adjusted the preview wrapper; targeted browser check now renders without preview, console, or page errors."
+      : undefined;
+  return [
+    base,
+    `Review status: runtime=${review.runtimeStatus}, integration=${review.integrationStatus}, browser=${review.browserReviewStatus}, source fidelity=${review.sourceFidelityStatus}.`,
+    localFix,
+    review.integrationNotes,
+    review.reviewNotes,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 
 const externalItems: CatalogItem[] = sourceRows
   .filter((row) => !importedIds.has(row.id))
   .map((row) => {
     const Preview = makeReactBitsPreview(row.id);
     const isImported = Boolean(reactBitsConfigs[row.id]);
+    const status = getImportedStatus(row.id, isImported, Boolean(row.path));
 
     return {
       id: row.id,
@@ -199,13 +248,9 @@ const externalItems: CatalogItem[] = sourceRows
         ? ["Reusable ReactBits component with local preview harness"]
         : ["Pending import from source documentation"],
       dependencies: isImported ? ["react"] : [],
-      status: isImported ? "ready" : row.path ? "needs-review" : "missing-demo",
+      status,
       Preview,
-      notes: isImported
-        ? "Imported from ReactBits src/ts-default and rendered through the catalog preview harness."
-        : row.path
-          ? "Registered from animation-sources.md. Code preview has not been imported yet."
-          : "Registered from animation-sources.md, but the source link was unavailable.",
+      notes: getImportedNotes(row.id, isImported, Boolean(row.path)),
     } satisfies CatalogItem;
   });
 

@@ -2,9 +2,10 @@ import { useState } from "react";
 import { DatalinesWithGrid } from "../../library/backgrounds/local/DatalinesWithGrid";
 import { ControlPanel } from "../../components/preview/ControlPanel";
 import { datalinesControls } from "./controls";
+import type { ControlValue } from "../../catalog/types";
 
 export function DatalinesPreview() {
-  const [values, setValues] = useState<Record<string, string | number | boolean>>(
+  const [values, setValues] = useState<Record<string, ControlValue>>(
     Object.fromEntries(datalinesControls.map((control) => [control.key, control.defaultValue])),
   );
 

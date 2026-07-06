@@ -2,9 +2,10 @@ import { useState } from "react";
 import { HolographicTerrain } from "../../library/backgrounds/local/HolographicTerrain";
 import { ControlPanel } from "../../components/preview/ControlPanel";
 import { holographicControls } from "./controls";
+import type { ControlValue } from "../../catalog/types";
 
 export function HolographicTerrainPreview() {
-  const [values, setValues] = useState<Record<string, string | number | boolean>>(
+  const [values, setValues] = useState<Record<string, ControlValue>>(
     Object.fromEntries(holographicControls.map((control) => [control.key, control.defaultValue])),
   );
 
