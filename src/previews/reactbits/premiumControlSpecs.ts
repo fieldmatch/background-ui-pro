@@ -1222,7 +1222,9 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "key": "colors",
       "label": "Colors",
       "defaultValue": [
-        "#a855f7"
+        "#8b5cf6",
+        "#06b6d4",
+        "#f472b6"
       ],
       "minItems": 1,
       "maxItems": 5
@@ -1252,7 +1254,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "min": 5,
       "max": 100,
       "step": 5,
-      "defaultValue": 30
+      "defaultValue": 42
     },
     {
       "kind": "range",
@@ -1270,7 +1272,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "min": 100,
       "max": 2000,
       "step": 50,
-      "defaultValue": 500
+      "defaultValue": 1800
     },
     {
       "kind": "range",
@@ -1288,7 +1290,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "min": 0.1,
       "max": 2,
       "step": 0.1,
-      "defaultValue": 0.6
+      "defaultValue": 0.2
     },
     {
       "kind": "toggle",
@@ -1300,7 +1302,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "kind": "toggle",
       "key": "enableShaderEffect",
       "label": "Shader effect",
-      "defaultValue": false
+      "defaultValue": true
     },
     {
       "kind": "range",
@@ -2071,7 +2073,37 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "defaultValue": 6
     }
   ],
-  "glass-icons": [],
+  "glass-icons": [
+    {
+      "kind": "range",
+      "key": "iconCount",
+      "label": "Icon count",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "defaultValue": 6
+    },
+    {
+      "kind": "select",
+      "key": "palette",
+      "label": "Palette",
+      "defaultValue": "mixed",
+      "options": [
+        {
+          "value": "mixed",
+          "label": "Mixed"
+        },
+        {
+          "value": "cool",
+          "label": "Cool"
+        },
+        {
+          "value": "warm",
+          "label": "Warm"
+        }
+      ]
+    }
+  ],
   "decay-card": [
     {
       "kind": "range",
@@ -2859,7 +2891,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "kind": "color",
       "key": "color",
       "label": "Color",
-      "defaultValue": "#ffffff"
+      "defaultValue": "#7c3aed"
     }
   ],
   "cubes": [
@@ -3007,7 +3039,9 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "key": "colors",
       "label": "Colors",
       "defaultValue": [
-        "#fc8eac"
+        "#8b5cf6",
+        "#06b6d4",
+        "#f472b6"
       ],
       "minItems": 1,
       "maxItems": 5
@@ -3019,7 +3053,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "min": 5,
       "max": 100,
       "step": 5,
-      "defaultValue": 30
+      "defaultValue": 42
     },
     {
       "kind": "range",
@@ -3028,7 +3062,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "min": 0.1,
       "max": 2,
       "step": 0.1,
-      "defaultValue": 0.6
+      "defaultValue": 0.2
     }
   ],
   "anim-splash-cursor": [
@@ -3328,7 +3362,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "kind": "toggle",
       "key": "scale",
       "label": "Scale",
-      "defaultValue": true
+      "defaultValue": false
     },
     {
       "kind": "range",
@@ -3468,7 +3502,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "min": 20,
       "max": 200,
       "step": 10,
-      "defaultValue": 80
+      "defaultValue": 30
     },
     {
       "kind": "toggle",
@@ -3670,7 +3704,7 @@ export const premiumControlSpecs: Record<string, ControlDefinition[]> = {
       "kind": "toggle",
       "key": "auto",
       "label": "Auto",
-      "defaultValue": true
+      "defaultValue": false
     }
   ],
   "glitch-text": [
