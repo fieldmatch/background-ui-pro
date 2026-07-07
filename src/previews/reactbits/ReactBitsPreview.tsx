@@ -50,6 +50,12 @@ const imageItems = Array.from({ length: 8 }, (_, index) => ({
 }));
 
 const icon = <span className="sample-icon">+</span>;
+const inlineLogoUrl =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='32' viewBox='0 0 132 32'%3E%3Ctext x='0' y='23' fill='white' font-family='system-ui,Arial,sans-serif' font-size='18' font-weight='800'%3EBUI%3C/text%3E%3C/svg%3E";
+const inlineDarkLogoUrl =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='32' viewBox='0 0 132 32'%3E%3Ctext x='0' y='23' fill='%23120F17' font-family='system-ui,Arial,sans-serif' font-size='18' font-weight='800'%3EBUI%3C/text%3E%3C/svg%3E";
+const profileAvatarUrl =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='900' viewBox='0 0 720 900'%3E%3Crect width='720' height='900' fill='%230f172a'/%3E%3Ccircle cx='360' cy='270' r='118' fill='%2394a3b8'/%3E%3Cpath d='M245 304c40 58 190 58 230 0v145c-52 78-178 78-230 0z' fill='%2364748b'/%3E%3Cpath d='M150 850c28-210 140-320 210-320s182 110 210 320z' fill='%231e293b'/%3E%3Cpath d='M245 545c38 38 192 38 230 0l56 305H189z' fill='%23334155'/%3E%3C/svg%3E";
 
 const makeRange = (
   key: string,
@@ -186,14 +192,28 @@ const componentProps: Record<string, Record<string, unknown>> = {
     items: sampleItems.map((item) => ({ link: "#", text: item.title, image: imageItems[item.id - 1].image })),
   },
   "glass-icons": {
-    items: sampleItems.map((item) => ({ icon, color: "#06b6d4", label: item.title })),
+    items: [
+      { icon, color: "blue", label: "Design" },
+      { icon, color: "purple", label: "Motion" },
+      { icon, color: "green", label: "Data" },
+      { icon, color: "indigo", label: "Systems" },
+      { icon, color: "orange", label: "Charts" },
+      { icon, color: "red", label: "Launch" },
+    ],
   },
   "gooey-nav": {
     items: sampleItems.map((item) => ({ label: item.title, href: "#" })),
   },
   "infinite-menu": { items: imageItems },
   masonry: { items: imageItems },
-  stack: { randomRotation: true, sensitivity: 180, sendToBackOnClick: true, cardDimensions: { width: 220, height: 280 }, cardsData: imageItems },
+  stack: {
+    randomRotation: true,
+    sensitivity: 180,
+    sendToBackOnClick: true,
+    cards: imageItems.slice(0, 4).map((item) => (
+      <img className="card-image" src={item.image} alt={item.title} key={item.id} />
+    )),
+  },
   stepper: {
     children: [
       <div className="sample-panel" key="one">Choose component</div>,
@@ -203,17 +223,32 @@ const componentProps: Record<string, Record<string, unknown>> = {
   },
   "tilted-card": { imageSrc: imageItems[0].image, altText: "Preview", captionText: "Tilted Card" },
   "profile-card": {
-    name: "UI Agent",
-    title: "Component Selector",
-    handle: "catalog",
+    name: "Javi A. Torres",
+    title: "Software Engineer",
+    handle: "javicodes",
     status: "Online",
-    contactText: "Inspect",
-    avatarUrl: imageItems[0].image,
+    contactText: "Contact",
+    avatarUrl: profileAvatarUrl,
+    miniAvatarUrl: profileAvatarUrl,
+    enableTilt: false,
+    behindGlowEnabled: false,
   },
   "spotlight-card": { children: <div className="sample-panel">Spotlight card</div> },
   "pixel-card": { children: <div className="sample-panel">Pixel card</div> },
-  "glass-surface": { children: <div className="sample-panel">Glass surface</div> },
-  "border-glow": { children: <div className="sample-panel">Border glow</div> },
+  "glass-surface": {
+    width: 320,
+    height: 140,
+    borderRadius: 28,
+    backgroundOpacity: 0.14,
+    saturation: 1.5,
+    children: <strong>Glass Surface</strong>,
+  },
+  "border-glow": {
+    animated: true,
+    glowRadius: 34,
+    borderRadius: 24,
+    children: <div className="sample-panel">Border Glow</div>,
+  },
   "decay-card": { image: imageItems[0].image, width: 280, height: 360 },
   "magic-bento": {},
   "reflective-card": { useWebcam: false, blurStrength: 10, displacementStrength: 16, glassDistortion: 4 },
@@ -230,11 +265,20 @@ const textProps: Record<string, Record<string, unknown>> = {
   "falling-text": { text: "Buttons Sidebars Cards Backgrounds Galleries" },
   "fuzzy-text": { children: "Fuzzy" },
   "glitch-text": { children: "Glitch Text" },
-  "gradient-text": { children: text },
+  "gradient-text": { children: "Gradient Magic", showBorder: true, animationSpeed: 6 },
   "rotating-text": { texts: ["Backgrounds", "Cards", "Galleries", "Buttons"] },
-  "scrambled-text": { children: text },
-  "scroll-float": { children: text },
-  "scroll-reveal": { children: text },
+  "scrambled-text": {
+    children: "Scramble on hover",
+    style: { maxWidth: 560, margin: 0, textAlign: "center" },
+  },
+  "scroll-float": {
+    children: "Scroll Float",
+    containerClassName: "scroll-float-preview",
+    textClassName: "scroll-float-preview-text",
+    scrollStart: "top bottom",
+    scrollEnd: "bottom center",
+  },
+  "scroll-reveal": { children: "Scroll Reveal brings words into focus", baseOpacity: 0.28 },
   "scroll-velocity": { texts: ["Component catalog", "Agent ready"] },
   "shiny-text": { text },
   shuffle: { text: "Shuffle Text" },
@@ -252,18 +296,52 @@ const textProps: Record<string, Record<string, unknown>> = {
 };
 
 const backgroundProps: Record<string, Record<string, unknown>> = {
+  aurora: {},
+  balatro: {},
   ballpit: { count: 70, gravity: 0.45, friction: 0.997, wallBounce: 0.95, followCursor: true },
+  beams: {},
+  "color-bends": {},
+  "dark-veil": {},
+  dither: {},
+  "dot-field": {},
   "dot-grid": { dotSize: 5, gap: 16, baseColor: "#2f3948", activeColor: "#06b6d4" },
+  "evil-eye": {},
   "faulty-terminal": { scale: 1.4, gridMul: [2, 1], digitSize: 1.2, timeScale: 0.5 },
+  ferrofluid: {},
+  "floating-lines": {},
+  galaxy: {},
   "gradient-blinds": { gradientColors: ["#06b6d4", "#8b5cf6"], angle: 35 },
+  grainient: {},
+  "grid-distortion": { imageSrc: imageItems[0].image },
   "grid-motion": { items: imageItems.map((item) => item.title) },
+  "grid-scan": {},
   hyperspeed: {},
+  iridescence: {},
+  "letter-glitch": {},
+  "light-pillar": {},
   "light-rays": { raysColor: "#06b6d4", raysSpeed: 0.7, lightSpread: 0.8 },
+  lightfall: {},
+  lightning: {},
+  "line-waves": {},
+  "liquid-chrome": {},
   "liquid-ether": { colors: ["#06b6d4", "#8b5cf6", "#14b8a6"], mouseForce: 20 },
   orb: { hue: 190, hoverIntensity: 0.35, rotateOnHover: true },
+  particles: {},
+  "pixel-blast": {},
+  "pixel-snow": {},
+  plasma: {},
+  "plasma-wave": {},
   prism: { animationType: "rotate", height: 3.5, baseWidth: 5.5 },
   "prismatic-burst": { animationType: "rotate3d", intensity: 1.6, speed: 0.4 },
+  radar: {},
+  "ripple-grid": {},
   ribbons: { colors: ["#06b6d4", "#8b5cf6", "#14b8a6"], baseThickness: 18 },
+  "shape-grid": {},
+  "side-rays": {},
+  silk: {},
+  "soft-aurora": {},
+  threads: {},
+  waves: {},
 };
 
 const textLoaders: Record<string, () => Promise<LoadedModule>> = {
@@ -327,6 +405,8 @@ export const reactBitsConfigs: Record<string, PreviewConfig> = {
   "sticker-peel": { load: () => import("../../library/reactbits/Animations/StickerPeel/StickerPeel"), props: { imageSrc: imageItems[0].image, width: 220, rotate: 8 }, stage: "content" },
   strands: { load: () => import("../../library/reactbits/Animations/Strands/Strands"), stage: "content" },
   "target-cursor": { load: () => import("../../library/reactbits/Animations/TargetCursor/TargetCursor"), stage: "content" },
+  aurora: { load: () => import("../../library/reactbits/Backgrounds/Aurora/Aurora"), props: backgroundProps.aurora, stage: "background" },
+  balatro: { load: () => import("../../library/reactbits/Backgrounds/Balatro/Balatro"), props: backgroundProps.balatro, stage: "background" },
   ballpit: {
     load: () => import("../../library/reactbits/Backgrounds/Ballpit/Ballpit"),
     props: backgroundProps.ballpit,
@@ -339,6 +419,11 @@ export const reactBitsConfigs: Record<string, PreviewConfig> = {
       ...defaultControls.background,
     ],
   },
+  beams: { load: () => import("../../library/reactbits/Backgrounds/Beams/Beams"), props: backgroundProps.beams, stage: "background" },
+  "color-bends": { load: () => import("../../library/reactbits/Backgrounds/ColorBends/ColorBends"), props: backgroundProps["color-bends"], stage: "background" },
+  "dark-veil": { load: () => import("../../library/reactbits/Backgrounds/DarkVeil/DarkVeil"), props: backgroundProps["dark-veil"], stage: "background" },
+  dither: { load: () => import("../../library/reactbits/Backgrounds/Dither/Dither"), props: backgroundProps.dither, stage: "background" },
+  "dot-field": { load: () => import("../../library/reactbits/Backgrounds/DotField/DotField"), props: backgroundProps["dot-field"], stage: "background" },
   "dot-grid": {
     load: () => import("../../library/reactbits/Backgrounds/DotGrid/DotGrid"),
     props: backgroundProps["dot-grid"],
@@ -351,15 +436,42 @@ export const reactBitsConfigs: Record<string, PreviewConfig> = {
       ...defaultControls.background,
     ],
   },
+  "evil-eye": { load: () => import("../../library/reactbits/Backgrounds/EvilEye/EvilEye"), props: backgroundProps["evil-eye"], stage: "background" },
   "faulty-terminal": { load: () => import("../../library/reactbits/Backgrounds/FaultyTerminal/FaultyTerminal"), props: backgroundProps["faulty-terminal"], stage: "background" },
+  ferrofluid: { load: () => import("../../library/reactbits/Backgrounds/Ferrofluid/Ferrofluid"), props: backgroundProps.ferrofluid, stage: "background" },
+  "floating-lines": { load: () => import("../../library/reactbits/Backgrounds/FloatingLines/FloatingLines"), props: backgroundProps["floating-lines"], stage: "background" },
+  galaxy: { load: () => import("../../library/reactbits/Backgrounds/Galaxy/Galaxy"), props: backgroundProps.galaxy, stage: "background" },
   "gradient-blinds": { load: () => import("../../library/reactbits/Backgrounds/GradientBlinds/GradientBlinds"), props: backgroundProps["gradient-blinds"], stage: "background" },
+  grainient: { load: () => import("../../library/reactbits/Backgrounds/Grainient/Grainient"), props: backgroundProps.grainient, stage: "background" },
+  "grid-distortion": { load: () => import("../../library/reactbits/Backgrounds/GridDistortion/GridDistortion"), props: backgroundProps["grid-distortion"], stage: "background" },
   "grid-motion": { load: () => import("../../library/reactbits/Backgrounds/GridMotion/GridMotion"), props: backgroundProps["grid-motion"], stage: "background" },
+  "grid-scan": { load: () => import("../../library/reactbits/Backgrounds/GridScan/GridScan").then((mod) => ({ default: mod.GridScan })), props: backgroundProps["grid-scan"], stage: "background" },
   hyperspeed: { load: () => import("../../library/reactbits/Backgrounds/Hyperspeed/Hyperspeed"), props: backgroundProps.hyperspeed, stage: "background" },
+  iridescence: { load: () => import("../../library/reactbits/Backgrounds/Iridescence/Iridescence"), props: backgroundProps.iridescence, stage: "background" },
+  "letter-glitch": { load: () => import("../../library/reactbits/Backgrounds/LetterGlitch/LetterGlitch"), props: backgroundProps["letter-glitch"], stage: "background" },
+  "light-pillar": { load: () => import("../../library/reactbits/Backgrounds/LightPillar/LightPillar"), props: backgroundProps["light-pillar"], stage: "background" },
   "light-rays": { load: () => import("../../library/reactbits/Backgrounds/LightRays/LightRays"), props: backgroundProps["light-rays"], stage: "background" },
+  lightfall: { load: () => import("../../library/reactbits/Backgrounds/Lightfall/Lightfall"), props: backgroundProps.lightfall, stage: "background" },
+  lightning: { load: () => import("../../library/reactbits/Backgrounds/Lightning/Lightning"), props: backgroundProps.lightning, stage: "background" },
+  "line-waves": { load: () => import("../../library/reactbits/Backgrounds/LineWaves/LineWaves"), props: backgroundProps["line-waves"], stage: "background" },
+  "liquid-chrome": { load: () => import("../../library/reactbits/Backgrounds/LiquidChrome/LiquidChrome"), props: backgroundProps["liquid-chrome"], stage: "background" },
   "liquid-ether": { load: () => import("../../library/reactbits/Backgrounds/LiquidEther/LiquidEther"), props: backgroundProps["liquid-ether"], stage: "background" },
   orb: { load: () => import("../../library/reactbits/Backgrounds/Orb/Orb"), props: backgroundProps.orb, stage: "background" },
+  particles: { load: () => import("../../library/reactbits/Backgrounds/Particles/Particles"), props: backgroundProps.particles, stage: "background" },
+  "pixel-blast": { load: () => import("../../library/reactbits/Backgrounds/PixelBlast/PixelBlast"), props: backgroundProps["pixel-blast"], stage: "background" },
+  "pixel-snow": { load: () => import("../../library/reactbits/Backgrounds/PixelSnow/PixelSnow"), props: backgroundProps["pixel-snow"], stage: "background" },
+  plasma: { load: () => import("../../library/reactbits/Backgrounds/Plasma/Plasma"), props: backgroundProps.plasma, stage: "background" },
+  "plasma-wave": { load: () => import("../../library/reactbits/Backgrounds/PlasmaWave/PlasmaWave"), props: backgroundProps["plasma-wave"], stage: "background" },
   prism: { load: () => import("../../library/reactbits/Backgrounds/Prism/Prism"), props: backgroundProps.prism, stage: "background" },
   "prismatic-burst": { load: () => import("../../library/reactbits/Backgrounds/PrismaticBurst/PrismaticBurst"), props: backgroundProps["prismatic-burst"], stage: "background" },
+  radar: { load: () => import("../../library/reactbits/Backgrounds/Radar/Radar"), props: backgroundProps.radar, stage: "background" },
+  "ripple-grid": { load: () => import("../../library/reactbits/Backgrounds/RippleGrid/RippleGrid"), props: backgroundProps["ripple-grid"], stage: "background" },
+  "shape-grid": { load: () => import("../../library/reactbits/Backgrounds/ShapeGrid/ShapeGrid"), props: backgroundProps["shape-grid"], stage: "background" },
+  "side-rays": { load: () => import("../../library/reactbits/Backgrounds/SideRays/SideRays"), props: backgroundProps["side-rays"], stage: "background" },
+  silk: { load: () => import("../../library/reactbits/Backgrounds/Silk/Silk"), props: backgroundProps.silk, stage: "background" },
+  "soft-aurora": { load: () => import("../../library/reactbits/Backgrounds/SoftAurora/SoftAurora"), props: backgroundProps["soft-aurora"], stage: "background" },
+  threads: { load: () => import("../../library/reactbits/Backgrounds/Threads/Threads"), props: backgroundProps.threads, stage: "background" },
+  waves: { load: () => import("../../library/reactbits/Backgrounds/Waves/Waves"), props: backgroundProps.waves, stage: "background" },
   ...Object.fromEntries(Object.keys(textProps).map((id) => [
     id,
     {
@@ -372,7 +484,42 @@ export const reactBitsConfigs: Record<string, PreviewConfig> = {
   "animated-list": { load: () => import("../../library/reactbits/Components/AnimatedList/AnimatedList"), props: componentProps["animated-list"], stage: "content" },
   "bounce-cards": { load: () => import("../../library/reactbits/Components/BounceCards/BounceCards"), props: componentProps["bounce-cards"], stage: "content" },
   "bubble-menu": { load: () => import("../../library/reactbits/Components/BubbleMenu/BubbleMenu"), stage: "content" },
-  "card-nav": { load: () => import("../../library/reactbits/Components/CardNav/CardNav"), props: { logo: "Background UI", items: sampleItems.map((item) => ({ label: item.title, href: "#", ariaLabel: item.title })) }, stage: "wide" },
+  "card-nav": {
+    load: () => import("../../library/reactbits/Components/CardNav/CardNav"),
+    props: {
+      logo: inlineDarkLogoUrl,
+      items: [
+        {
+          label: "About",
+          bgColor: "#120F17",
+          textColor: "#fff",
+          links: [
+            { label: "Company", href: "#company", ariaLabel: "Company" },
+            { label: "Careers", href: "#careers", ariaLabel: "Careers" },
+          ],
+        },
+        {
+          label: "Projects",
+          bgColor: "#1f2937",
+          textColor: "#fff",
+          links: [
+            { label: "Featured", href: "#featured", ariaLabel: "Featured projects" },
+            { label: "Case Studies", href: "#case-studies", ariaLabel: "Case studies" },
+          ],
+        },
+        {
+          label: "Contact",
+          bgColor: "#0f172a",
+          textColor: "#fff",
+          links: [
+            { label: "Email", href: "#email", ariaLabel: "Email" },
+            { label: "LinkedIn", href: "#linkedin", ariaLabel: "LinkedIn" },
+          ],
+        },
+      ],
+    },
+    stage: "wide",
+  },
   "chroma-grid": { load: () => import("../../library/reactbits/Components/ChromaGrid/ChromaGrid"), props: componentProps["chroma-grid"], stage: "content" },
   counter: { load: () => import("../../library/reactbits/Components/Counter/Counter"), props: { value: 110 }, stage: "text" },
   dock: { load: () => import("../../library/reactbits/Components/Dock/Dock"), props: componentProps.dock, stage: "content" },
@@ -399,17 +546,59 @@ export const reactBitsConfigs: Record<string, PreviewConfig> = {
   "glass-surface": { load: () => import("../../library/reactbits/Components/GlassSurface/GlassSurface"), props: componentProps["glass-surface"], stage: "content" },
   "gooey-nav": { load: () => import("../../library/reactbits/Components/GooeyNav/GooeyNav"), props: componentProps["gooey-nav"], stage: "content" },
   "infinite-menu": { load: () => import("../../library/reactbits/Components/InfiniteMenu/InfiniteMenu"), props: componentProps["infinite-menu"], stage: "content" },
-  lanyard: { load: () => import("../../library/reactbits/Components/Lanyard/Lanyard"), props: { position: [0, 0, 24], gravity: [0, -25, 0], frontImage: imageItems[0].image }, stage: "content" },
+  lanyard: { load: () => import("../../library/reactbits/Components/Lanyard/Lanyard"), props: { position: [0, 0, 30], gravity: [0, -8, 0], fov: 20 }, stage: "content" },
   "magic-bento": { load: () => import("../../library/reactbits/Components/MagicBento/MagicBento"), props: componentProps["magic-bento"], stage: "wide" },
   masonry: { load: () => import("../../library/reactbits/Components/Masonry/Masonry"), props: componentProps.masonry, stage: "wide" },
-  "model-viewer": { load: () => import("../../library/reactbits/Components/ModelViewer/ModelViewer"), props: { url: cardModelUrl, width: "100%", height: 420, autoRotate: true, environmentPreset: "studio" }, stage: "content" },
-  "pill-nav": { load: () => import("../../library/reactbits/Components/PillNav/PillNav"), props: { items: sampleItems.map((item) => ({ label: item.title, href: "#" })) }, stage: "wide" },
+  "model-viewer": {
+    load: () => import("../../library/reactbits/Components/ModelViewer/ModelViewer"),
+    props: {
+      url: cardModelUrl,
+      width: "100%",
+      height: 420,
+      autoFrame: true,
+      defaultRotationX: 90,
+      defaultRotationY: 0,
+      defaultZoom: 1.2,
+      enableManualRotation: false,
+      enableHoverRotation: false,
+      enableMouseParallax: false,
+      showScreenshotButton: false,
+      environmentPreset: "studio",
+    },
+    stage: "content",
+  },
+  "pill-nav": { load: () => import("../../library/reactbits/Components/PillNav/PillNav"), props: { logo: inlineLogoUrl, items: sampleItems.map((item) => ({ label: item.title, href: `#${item.title.toLowerCase().replace(/\s+/g, "-")}` })) }, stage: "wide" },
   "pixel-card": { load: () => import("../../library/reactbits/Components/PixelCard/PixelCard"), props: componentProps["pixel-card"], stage: "content" },
   "profile-card": { load: () => import("../../library/reactbits/Components/ProfileCard/ProfileCard"), props: componentProps["profile-card"], stage: "content" },
-  "scroll-stack": { load: () => import("../../library/reactbits/Components/ScrollStack/ScrollStack"), props: { children: sampleItems.map((item) => <div className="sample-panel" key={item.id}>{item.title}</div>) }, stage: "tall" },
+  "scroll-stack": {
+    load: () => import("../../library/reactbits/Components/ScrollStack/ScrollStack"),
+    props: {
+      children: sampleItems.map((item) => (
+        <div className="scroll-stack-card" key={item.id}>
+          <strong>{item.title}</strong>
+          <span>{item.description}</span>
+        </div>
+      )),
+    },
+    stage: "tall",
+  },
   "spotlight-card": { load: () => import("../../library/reactbits/Components/SpotlightCard/SpotlightCard"), props: componentProps["spotlight-card"], stage: "content" },
   stepper: { load: () => import("../../library/reactbits/Components/Stepper/Stepper"), props: componentProps.stepper, stage: "content" },
-  "staggered-menu": { load: () => import("../../library/reactbits/Components/StaggeredMenu/StaggeredMenu"), props: { items: sampleItems.map((item) => ({ label: item.title, ariaLabel: item.title, link: "#" })), socialItems: [], isFixed: false }, stage: "wide" },
+  "staggered-menu": {
+    load: () => import("../../library/reactbits/Components/StaggeredMenu/StaggeredMenu"),
+    props: {
+      logoUrl: inlineLogoUrl,
+      items: [
+        { label: "Design", ariaLabel: "Design", link: "#design" },
+        { label: "Motion", ariaLabel: "Motion", link: "#motion" },
+        { label: "Data", ariaLabel: "Data", link: "#data" },
+      ],
+      socialItems: [],
+      displaySocials: false,
+      isFixed: false,
+    },
+    stage: "wide",
+  },
   "tilted-card": { load: () => import("../../library/reactbits/Components/TiltedCard/TiltedCard"), props: componentProps["tilted-card"], stage: "content" },
   carousel: { load: () => import("../../library/reactbits/Components/Carousel/Carousel"), props: componentProps.carousel, stage: "content" },
   "circular-gallery": { load: () => import("../../library/reactbits/Components/CircularGallery/CircularGallery"), props: componentProps["circular-gallery"], stage: "wide" },
@@ -428,7 +617,23 @@ export const reactBitsConfigs: Record<string, PreviewConfig> = {
   },
   stack: { load: () => import("../../library/reactbits/Components/Stack/Stack"), props: componentProps.stack, stage: "content" },
   "border-glow": { load: () => import("../../library/reactbits/Components/BorderGlow/BorderGlow"), props: componentProps["border-glow"], stage: "content" },
-  "card-swap": { load: () => import("../../library/reactbits/Components/CardSwap/CardSwap"), props: { children: sampleItems.map((item) => <div className="sample-panel" key={item.id}>{item.title}</div>) }, stage: "content" },
+  "card-swap": {
+    load: () => import("../../library/reactbits/Components/CardSwap/CardSwap"),
+    props: {
+      width: 340,
+      height: 240,
+      cardDistance: 48,
+      verticalDistance: 52,
+      delay: 3600,
+      children: sampleItems.map((item) => (
+        <div className="card card-swap-preview-card" key={item.id}>
+          <strong>{item.title}</strong>
+          <span>{item.description}</span>
+        </div>
+      )),
+    },
+    stage: "content",
+  },
   "decay-card": { load: () => import("../../library/reactbits/Components/DecayCard/DecayCard"), props: componentProps["decay-card"], stage: "content" },
   "reflective-card": { load: () => import("../../library/reactbits/Components/ReflectiveCard/ReflectiveCard"), props: componentProps["reflective-card"], stage: "content" },
 };
@@ -448,6 +653,8 @@ export function makeReactBitsPreview(id: string) {
     );
     const [values, setValues] = useState<Record<string, ControlValue>>(initialValues);
     const props = mergePreviewValues(config.props ?? {}, values);
+    const { children: propChildren, ...componentProps } = props;
+    const children = config.children ?? (propChildren as ReactNode | undefined);
     const previewScale = Number(values.previewScale ?? 1);
     const style = {
       "--preview-scale": String(previewScale),
@@ -464,9 +671,9 @@ export function makeReactBitsPreview(id: string) {
           <div className="reactbits-scaled">
             <Suspense fallback={<div className="preview-loading">Loading preview...</div>}>
               {config.render ? (
-                config.render(LazyComponent, props, config.children)
+                config.render(LazyComponent, componentProps, children)
               ) : (
-                <LazyComponent key={JSON.stringify(props)} {...props}>{config.children}</LazyComponent>
+                <LazyComponent key={JSON.stringify(componentProps)} {...componentProps}>{children}</LazyComponent>
               )}
             </Suspense>
           </div>

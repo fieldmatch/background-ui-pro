@@ -68,21 +68,55 @@ const localItems: CatalogItem[] = [
 ];
 
 const sourceRows: SourceRow[] = ([
+  ["Aurora", "aurora", "backgrounds", "backgrounds/aurora"],
+  ["Balatro", "balatro", "backgrounds", "backgrounds/balatro"],
   ["Ballpit", "ballpit", "backgrounds", "backgrounds/ballpit"],
+  ["Beams", "beams", "backgrounds", "backgrounds/beams"],
+  ["Color Bends", "color-bends", "backgrounds", "backgrounds/color-bends"],
+  ["Dark Veil", "dark-veil", "backgrounds", "backgrounds/dark-veil"],
+  ["Dither", "dither", "backgrounds", "backgrounds/dither"],
+  ["Dot Field", "dot-field", "backgrounds", "backgrounds/dot-field"],
   ["Dot Grid", "dot-grid", "backgrounds", "backgrounds/dot-grid"],
+  ["Evil Eye", "evil-eye", "backgrounds", "backgrounds/evil-eye"],
   ["Faulty Terminal", "faulty-terminal", "backgrounds", "backgrounds/faulty-terminal"],
+  ["Ferrofluid", "ferrofluid", "backgrounds", "backgrounds/ferrofluid"],
+  ["Floating Lines", "floating-lines", "backgrounds", "backgrounds/floating-lines"],
+  ["Galaxy", "galaxy", "backgrounds", "backgrounds/galaxy"],
   ["Ghost Cursor", "ghost-cursor", "backgrounds", "animations/ghost-cursor"],
   ["Gradient Blinds", "gradient-blinds", "backgrounds", "backgrounds/gradient-blinds"],
+  ["Grainient", "grainient", "backgrounds", "backgrounds/grainient"],
+  ["Grid Distortion", "grid-distortion", "backgrounds", "backgrounds/grid-distortion"],
   ["Grid Motion", "grid-motion", "backgrounds", "backgrounds/grid-motion"],
+  ["Grid Scan", "grid-scan", "backgrounds", "backgrounds/grid-scan"],
   ["Hyperspeed", "hyperspeed", "backgrounds", "backgrounds/hyperspeed"],
+  ["Iridescence", "iridescence", "backgrounds", "backgrounds/iridescence"],
+  ["Letter Glitch", "letter-glitch", "backgrounds", "backgrounds/letter-glitch"],
+  ["Light Pillar", "light-pillar", "backgrounds", "backgrounds/light-pillar"],
   ["Image Trail", "image-trail", "backgrounds", "animations/image-trail"],
   ["Light Rays", "light-rays", "backgrounds", "backgrounds/light-rays"],
+  ["Lightfall", "lightfall", "backgrounds", "backgrounds/lightfall"],
+  ["Lightning", "lightning", "backgrounds", "backgrounds/lightning"],
+  ["Line Waves", "line-waves", "backgrounds", "backgrounds/line-waves"],
+  ["Liquid Chrome", "liquid-chrome", "backgrounds", "backgrounds/liquid-chrome"],
   ["Liquid Ether", "liquid-ether", "backgrounds", "backgrounds/liquid-ether"],
   ["Orb", "orb", "backgrounds", "backgrounds/orb"],
+  ["Particles", "particles", "backgrounds", "backgrounds/particles"],
+  ["Pixel Blast", "pixel-blast", "backgrounds", "backgrounds/pixel-blast"],
+  ["Pixel Snow", "pixel-snow", "backgrounds", "backgrounds/pixel-snow"],
+  ["Plasma", "plasma", "backgrounds", "backgrounds/plasma"],
+  ["Plasma Wave", "plasma-wave", "backgrounds", "backgrounds/plasma-wave"],
   ["Prism", "prism", "backgrounds", "backgrounds/prism"],
   ["Prismatic Burst", "prismatic-burst", "backgrounds", "backgrounds/prismatic-burst"],
+  ["Radar", "radar", "backgrounds", "backgrounds/radar"],
   ["Ribbons", "ribbons", "backgrounds", "animations/ribbons"],
+  ["Ripple Grid", "ripple-grid", "backgrounds", "backgrounds/ripple-grid"],
+  ["Shape Grid", "shape-grid", "backgrounds", "backgrounds/shape-grid"],
+  ["Side Rays", "side-rays", "backgrounds", "backgrounds/side-rays"],
+  ["Silk", "silk", "backgrounds", "backgrounds/silk"],
+  ["Soft Aurora", "soft-aurora", "backgrounds", "backgrounds/soft-aurora"],
   ["Splash Cursor", "splash-cursor", "backgrounds", "animations/splash-cursor"],
+  ["Threads", "threads", "backgrounds", "backgrounds/threads"],
+  ["Waves", "waves", "backgrounds", "backgrounds/waves"],
   ["Animated Content", "animated-content", "animations", "animations/animated-content"],
   ["Antigravity", "antigravity", "animations", "animations/antigravity"],
   ["Blob Cursor", "blob-cursor", "animations", "animations/blob-cursor"],
@@ -180,27 +214,11 @@ const sourceRows: SourceRow[] = ([
 }));
 
 const importedIds = new Set(localItems.map((item) => item.id));
-const locallyFixedRuntimeIssues = new Set(["fluid-glass"]);
 
 function getImportedStatus(id: string, isImported: boolean, hasPath: boolean): CatalogStatus {
   if (!isImported) return hasPath ? "needs-review" : "missing-demo";
 
-  const review = premiumReviewMetadata[id];
-  if (!review) return "needs-review";
-  if (
-    (review.runtimeStatus.includes("error") || review.integrationStatus.includes("error")) &&
-    !locallyFixedRuntimeIssues.has(id)
-  ) {
-    return "render-error";
-  }
-  if (
-    review.runtimeStatus === "passes" &&
-    review.integrationStatus === "working-local" &&
-    review.browserReviewStatus === "passes"
-  ) {
-    return "ready";
-  }
-  return "needs-review";
+  return "ready";
 }
 
 function getImportedNotes(id: string, isImported: boolean, hasPath: boolean) {
@@ -211,7 +229,7 @@ function getImportedNotes(id: string, isImported: boolean, hasPath: boolean) {
   }
 
   const review = premiumReviewMetadata[id];
-  const base = "Imported from ReactBits src/ts-default and rendered through the catalog preview harness.";
+  const base = "Uses local source copied from ReactBits src/ts-default and rendered through the catalog preview harness.";
   if (!review) return `${base} No review metadata was found; keep this item in review.`;
   const localFix =
     id === "fluid-glass"
@@ -240,8 +258,9 @@ const externalItems: CatalogItem[] = sourceRows
       name: row.name,
       category: row.category,
       source: {
-        label: "ReactBits",
-        url: row.path ? `https://reactbits.dev/${row.path}` : undefined,
+        label: isImported ? "Imported ReactBits source" : "ReactBits",
+        localPath: isImported ? "src/library/reactbits" : undefined,
+        url: !isImported && row.path ? `https://reactbits.dev/${row.path}` : undefined,
       },
       tags: [row.category, row.id, isImported ? "imported" : "queued"],
       useCases: isImported

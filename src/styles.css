@@ -352,6 +352,84 @@ a {
   background: #80d8ff;
 }
 
+.card-swap-preview-card {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  padding: 24px;
+  color: #f8fafc;
+  background:
+    linear-gradient(135deg, rgba(6, 182, 212, 0.32), rgba(139, 92, 246, 0.32)),
+    #0f172a;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.card-swap-preview-card strong,
+.reactbits-stage .scroll-stack-card strong {
+  font-size: 1.35rem;
+  letter-spacing: 0;
+}
+
+.card-swap-preview-card span,
+.reactbits-stage .scroll-stack-card span {
+  color: rgba(248, 250, 252, 0.72);
+}
+
+.reactbits-stage .card-swap-container {
+  right: 50%;
+  bottom: 50%;
+  transform: translate(50%, 50%);
+}
+
+.reactbits-stage .scroll-stack-card {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  color: #f8fafc;
+  background:
+    linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(168, 85, 247, 0.22)),
+    #101827;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.reactbits-stage .outer-container {
+  width: min(100%, 420px);
+  min-height: auto;
+  flex: none;
+}
+
+.reactbits-stage .outer-container .step-circle-container {
+  max-width: 24rem;
+}
+
+.reactbits-stage .outer-container .sample-panel {
+  min-height: 116px;
+}
+
+.scroll-float-preview .scroll-float-preview-text {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  white-space: nowrap;
+}
+
+.reactbits-stage .pc-card {
+  height: 360px;
+  max-height: 360px;
+}
+
+.reactbits-stage .pc-details {
+  top: 2em;
+}
+
+.reactbits-stage .pc-details h3 {
+  font-size: 2rem;
+  white-space: nowrap;
+}
+
+.reactbits-stage .lanyard-wrapper {
+  width: min(100%, 520px);
+  height: 420px;
+}
+
 .variable-proximity-stage {
   display: grid;
   place-items: center;

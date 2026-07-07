@@ -68,7 +68,7 @@ export function App() {
   }, [query, selectedCategory]);
 
   const selectedItem =
-    catalogItems.find((item) => item.id === selectedId) ?? filteredItems[0] ?? catalogItems[0];
+    filteredItems.find((item) => item.id === selectedId) ?? filteredItems[0] ?? catalogItems[0];
 
   const counts = useMemo(() => {
     return catalogItems.reduce(
