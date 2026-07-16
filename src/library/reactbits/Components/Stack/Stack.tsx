@@ -61,6 +61,13 @@ interface StackProps {
   mobileBreakpoint?: number;
 }
 
+const defaultStackImages = [
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500' viewBox='0 0 500 500'%3E%3Crect width='500' height='500' fill='%230f172a'/%3E%3Ccircle cx='130' cy='115' r='52' fill='%23e2e8f0'/%3E%3Cpath d='M0 365 C100 310 160 400 255 330 C345 265 410 305 500 250 L500 500 L0 500 Z' fill='%2306b6d4' opacity='.55'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500' viewBox='0 0 500 500'%3E%3Crect width='500' height='500' fill='%23111827'/%3E%3Ccircle cx='365' cy='120' r='48' fill='%23facc15'/%3E%3Cpath d='M0 330 C92 270 170 360 250 300 C340 232 420 280 500 220 L500 500 L0 500 Z' fill='%238b5cf6' opacity='.62'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500' viewBox='0 0 500 500'%3E%3Crect width='500' height='500' fill='%23020617'/%3E%3Ccircle cx='250' cy='155' r='58' fill='%2394a3b8'/%3E%3Cpath d='M0 380 C105 315 170 410 280 340 C380 278 435 310 500 265 L500 500 L0 500 Z' fill='%2314b8a6' opacity='.55'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500' viewBox='0 0 500 500'%3E%3Crect width='500' height='500' fill='%230b1220'/%3E%3Ccircle cx='105' cy='130' r='44' fill='%23f8fafc'/%3E%3Cpath d='M0 352 C82 300 150 360 240 310 C335 258 420 285 500 235 L500 500 L0 500 Z' fill='%23f97316' opacity='.55'/%3E%3C/svg%3E",
+];
+
 export default function Stack({
   randomRotation = false,
   sensitivity = 200,
@@ -93,48 +100,10 @@ export default function Stack({
     if (cards.length) {
       return cards.map((content, index) => ({ id: index + 1, content }));
     } else {
-      return [
-        {
-          id: 1,
-          content: (
-            <img
-              src="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?q=80&w=500&auto=format"
-              alt="card-1"
-              className="card-image"
-            />
-          )
-        },
-        {
-          id: 2,
-          content: (
-            <img
-              src="https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=500&auto=format"
-              alt="card-2"
-              className="card-image"
-            />
-          )
-        },
-        {
-          id: 3,
-          content: (
-            <img
-              src="https://images.unsplash.com/photo-1452626212852-811d58933cae?q=80&w=500&auto=format"
-              alt="card-3"
-              className="card-image"
-            />
-          )
-        },
-        {
-          id: 4,
-          content: (
-            <img
-              src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?q=80&w=500&auto=format"
-              alt="card-4"
-              className="card-image"
-            />
-          )
-        }
-      ];
+      return defaultStackImages.map((src, index) => ({
+        id: index + 1,
+        content: <img src={src} alt={`card-${index + 1}`} className="card-image" />
+      }));
     }
   });
 

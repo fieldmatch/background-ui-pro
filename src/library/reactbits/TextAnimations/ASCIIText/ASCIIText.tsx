@@ -576,8 +576,6 @@ export default function ASCIIText({
       }}
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap');
-
         .ascii-text-container canvas {
           position: absolute;
           left: 0;
@@ -594,6 +592,7 @@ export default function ASCIIText({
         }
 
         .ascii-text-container pre {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
           margin: 0;
           user-select: none;
           padding: 0;

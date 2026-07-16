@@ -308,7 +308,7 @@ void main(){
 export const GridScan: React.FC<GridScanProps> = ({
   enableWebcam = false,
   showPreview = false,
-  modelsPath = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights',
+  modelsPath = '/assets/face-api',
   sensitivity = 0.55,
   lineThickness = 1,
   linesColor = '#2F293A',

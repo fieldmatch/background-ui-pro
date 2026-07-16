@@ -15,10 +15,13 @@ interface DecayCardProps {
   children?: ReactNode;
 }
 
+const DEFAULT_DECAY_IMAGE =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='750' viewBox='0 0 600 750'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230f172a'/%3E%3Cstop offset='1' stop-color='%23020617'/%3E%3C/linearGradient%3E%3CradialGradient id='a' cx='35%25' cy='22%25' r='60%25'%3E%3Cstop stop-color='%2306b6d4' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%2306b6d4' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b' cx='78%25' cy='70%25' r='55%25'%3E%3Cstop stop-color='%238b5cf6' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%238b5cf6' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='750' fill='url(%23bg)'/%3E%3Crect width='600' height='750' fill='url(%23a)'/%3E%3Crect width='600' height='750' fill='url(%23b)'/%3E%3Cpath d='M0 540 C115 485 190 595 305 520 C410 452 475 490 600 430 L600 750 L0 750 Z' fill='rgba(255,255,255,.13)'/%3E%3Cpath d='M0 592 C120 530 225 630 345 555 C455 490 505 535 600 488' fill='none' stroke='rgba(255,255,255,.34)' stroke-width='8'/%3E%3C/svg%3E";
+
 const DecayCard: React.FC<DecayCardProps> = ({
   width = 300,
   height = 400,
-  image = 'https://picsum.photos/300/400?grayscale',
+  image = DEFAULT_DECAY_IMAGE,
   baseFrequency = 0.015,
   numOctaves = 5,
   seed = 4,

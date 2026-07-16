@@ -34,33 +34,40 @@ type ItemDef = {
   sizeY: number;
 };
 
+const DEFAULT_LOCAL_IMAGES = [
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='774' height='774' viewBox='0 0 774 774'%3E%3Crect width='774' height='774' fill='%230f172a'/%3E%3Ccircle cx='210' cy='190' r='75' fill='%23e2e8f0'/%3E%3Cpath d='M0 560 C130 500 235 620 370 520 C500 425 610 475 774 390 L774 774 L0 774 Z' fill='%2306b6d4' opacity='.56'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='774' height='774' viewBox='0 0 774 774'%3E%3Crect width='774' height='774' fill='%23020617'/%3E%3Ccircle cx='570' cy='180' r='85' fill='%23facc15'/%3E%3Cpath d='M0 525 C145 455 245 590 390 500 C520 420 620 455 774 365 L774 774 L0 774 Z' fill='%238b5cf6' opacity='.58'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='774' height='774' viewBox='0 0 774 774'%3E%3Crect width='774' height='774' fill='%23111827'/%3E%3Ccircle cx='386' cy='210' r='78' fill='%23cbd5e1'/%3E%3Cpath d='M0 575 C150 490 265 625 420 520 C545 435 650 485 774 420 L774 774 L0 774 Z' fill='%2314b8a6' opacity='.54'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='774' height='774' viewBox='0 0 774 774'%3E%3Crect width='774' height='774' fill='%230b1220'/%3E%3Ccircle cx='250' cy='215' r='70' fill='%23f8fafc'/%3E%3Cpath d='M0 540 C135 470 250 585 385 505 C525 420 640 455 774 380 L774 774 L0 774 Z' fill='%23f97316' opacity='.55'/%3E%3C/svg%3E",
+];
+
 const DEFAULT_IMAGES: ImageItem[] = [
   {
-    src: 'https://images.unsplash.com/photo-1755331039789-7e5680e26e8f?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    src: DEFAULT_LOCAL_IMAGES[0],
     alt: 'Abstract art'
   },
   {
-    src: 'https://images.unsplash.com/photo-1755569309049-98410b94f66d?q=80&w=772&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    src: DEFAULT_LOCAL_IMAGES[1],
     alt: 'Modern sculpture'
   },
   {
-    src: 'https://images.unsplash.com/photo-1755497595318-7e5e3523854f?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    src: DEFAULT_LOCAL_IMAGES[2],
     alt: 'Digital artwork'
   },
   {
-    src: 'https://images.unsplash.com/photo-1755353985163-c2a0fe5ac3d8?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    src: DEFAULT_LOCAL_IMAGES[3],
     alt: 'Contemporary art'
   },
   {
-    src: 'https://images.unsplash.com/photo-1745965976680-d00be7dc0377?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    src: DEFAULT_LOCAL_IMAGES[0],
     alt: 'Geometric pattern'
   },
   {
-    src: 'https://images.unsplash.com/photo-1752588975228-21f44630bb3c?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    src: DEFAULT_LOCAL_IMAGES[1],
     alt: 'Textured surface'
   },
   {
-    src: 'https://pbs.twimg.com/media/Gyla7NnXMAAXSo_?format=jpg&name=large',
+    src: DEFAULT_LOCAL_IMAGES[2],
     alt: 'Social media image'
   }
 ];

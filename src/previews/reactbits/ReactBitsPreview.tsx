@@ -600,6 +600,7 @@ const backgroundProps: Record<string, Record<string, unknown>> = {
     mouseInteraction: true,
   },
   ballpit: { count: 70, gravity: 0.45, friction: 0.997, wallBounce: 0.95, followCursor: true },
+  "diamond-pit": { count: 80, gravity: 0.42, friction: 0.997, wallBounce: 0.95, followCursor: true },
   beams: { beamWidth: 2, beamHeight: 15, beamNumber: 12, lightColor: "#ffffff", speed: 2, noiseIntensity: 1.75, scale: 0.2, rotation: 0 },
   "color-bends": {
     rotation: 90,
@@ -960,6 +961,18 @@ export const reactBitsConfigs: Record<string, PreviewConfig> = {
     controls: [
       makeRange("count", "Ball count", 20, 160, 10, 70),
       makeRange("gravity", "Gravity", 0, 1.2, 0.05, 0.45),
+      makeRange("wallBounce", "Wall bounce", 0.2, 1, 0.05, 0.95),
+      makeToggle("followCursor", "Follow cursor", true),
+      ...defaultControls.background,
+    ],
+  },
+  "diamond-pit": {
+    load: () => import("../../library/reactbits/Backgrounds/DiamondPit/DiamondPit"),
+    props: backgroundProps["diamond-pit"],
+    stage: "background",
+    controls: [
+      makeRange("count", "Diamond count", 20, 180, 10, 80),
+      makeRange("gravity", "Gravity", 0, 1.2, 0.05, 0.42),
       makeRange("wallBounce", "Wall bounce", 0.2, 1, 0.05, 0.95),
       makeToggle("followCursor", "Follow cursor", true),
       ...defaultControls.background,

@@ -1049,12 +1049,15 @@ class InfiniteGridMenu {
   }
 }
 
+const defaultMenuImage =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230f172a'/%3E%3Cstop offset='1' stop-color='%23020617'/%3E%3C/linearGradient%3E%3CradialGradient id='a' cx='35%25' cy='25%25' r='60%25'%3E%3Cstop stop-color='%2306b6d4' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%2306b6d4' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b' cx='76%25' cy='72%25' r='55%25'%3E%3Cstop stop-color='%238b5cf6' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%238b5cf6' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='900' height='900' fill='url(%23g)'/%3E%3Crect width='900' height='900' fill='url(%23a)'/%3E%3Crect width='900' height='900' fill='url(%23b)'/%3E%3Ccircle cx='450' cy='450' r='118' fill='rgba(255,255,255,.5)'/%3E%3C/svg%3E";
+
 const defaultItems: MenuItem[] = [
   {
-    image: 'https://picsum.photos/900/900?grayscale',
-    link: 'https://google.com/',
-    title: '',
-    description: ''
+    image: defaultMenuImage,
+    link: '#',
+    title: 'Preview',
+    description: 'Local default asset'
   }
 ];
 

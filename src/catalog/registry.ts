@@ -65,6 +65,21 @@ const localItems: CatalogItem[] = [
     Preview: HolographicTerrainPreview,
     controls: holographicControls,
   },
+  {
+    id: "diamond-pit",
+    name: "Diamond Pit",
+    category: "backgrounds",
+    source: {
+      label: "Local Ballpit variant",
+      localPath: "src/library/reactbits/Backgrounds/DiamondPit/DiamondPit.tsx",
+    },
+    tags: ["background", "three", "webgl", "interactive", "diamonds", "hero"],
+    useCases: ["Luxury hero sections", "Jewelry visuals", "Premium interactive backgrounds"],
+    dependencies: ["react", "three", "gsap"],
+    status: "ready",
+    Preview: makeReactBitsPreview("diamond-pit"),
+    notes: "Uses the local Ballpit physics and interaction model with a diamond-shaped instanced mesh.",
+  },
 ];
 
 const sourceRows: SourceRow[] = ([

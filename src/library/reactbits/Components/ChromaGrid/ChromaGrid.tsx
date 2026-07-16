@@ -27,6 +27,15 @@ export interface ChromaGridProps {
 
 type SetterFn = (v: number | string) => void;
 
+const demoImages = [
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%230f172a'/%3E%3Ccircle cx='150' cy='105' r='54' fill='%2394a3b8'/%3E%3Cpath d='M64 300c18-80 60-124 86-124s68 44 86 124z' fill='%234f46e5'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%230b1220'/%3E%3Ccircle cx='150' cy='105' r='54' fill='%23a7f3d0'/%3E%3Cpath d='M64 300c18-80 60-124 86-124s68 44 86 124z' fill='%2310b981'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23111827'/%3E%3Ccircle cx='150' cy='105' r='54' fill='%23fde68a'/%3E%3Cpath d='M64 300c18-80 60-124 86-124s68 44 86 124z' fill='%23f59e0b'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23020617'/%3E%3Ccircle cx='150' cy='105' r='54' fill='%23fecaca'/%3E%3Cpath d='M64 300c18-80 60-124 86-124s68 44 86 124z' fill='%23ef4444'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23131223'/%3E%3Ccircle cx='150' cy='105' r='54' fill='%23ddd6fe'/%3E%3Cpath d='M64 300c18-80 60-124 86-124s68 44 86 124z' fill='%238b5cf6'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%2304222b'/%3E%3Ccircle cx='150' cy='105' r='54' fill='%23cffafe'/%3E%3Cpath d='M64 300c18-80 60-124 86-124s68 44 86 124z' fill='%2306b6d4'/%3E%3C/svg%3E",
+];
+
 export const ChromaGrid: React.FC<ChromaGridProps> = ({
   items,
   className = '',
@@ -45,58 +54,58 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
 
   const demo: ChromaItem[] = [
     {
-      image: 'https://i.pravatar.cc/300?img=8',
+      image: demoImages[0],
       title: 'Alex Rivera',
       subtitle: 'Full Stack Developer',
       handle: '@alexrivera',
       borderColor: '#4F46E5',
       gradient: 'linear-gradient(145deg, #4F46E5, #000)',
-      url: 'https://github.com/'
+      url: '#'
     },
     {
-      image: 'https://i.pravatar.cc/300?img=11',
+      image: demoImages[1],
       title: 'Jordan Chen',
       subtitle: 'DevOps Engineer',
       handle: '@jordanchen',
       borderColor: '#10B981',
       gradient: 'linear-gradient(210deg, #10B981, #000)',
-      url: 'https://linkedin.com/in/'
+      url: '#'
     },
     {
-      image: 'https://i.pravatar.cc/300?img=3',
+      image: demoImages[2],
       title: 'Morgan Blake',
       subtitle: 'UI/UX Designer',
       handle: '@morganblake',
       borderColor: '#F59E0B',
       gradient: 'linear-gradient(165deg, #F59E0B, #000)',
-      url: 'https://dribbble.com/'
+      url: '#'
     },
     {
-      image: 'https://i.pravatar.cc/300?img=16',
+      image: demoImages[3],
       title: 'Casey Park',
       subtitle: 'Data Scientist',
       handle: '@caseypark',
       borderColor: '#EF4444',
       gradient: 'linear-gradient(195deg, #EF4444, #000)',
-      url: 'https://kaggle.com/'
+      url: '#'
     },
     {
-      image: 'https://i.pravatar.cc/300?img=25',
+      image: demoImages[4],
       title: 'Sam Kim',
       subtitle: 'Mobile Developer',
       handle: '@thesamkim',
       borderColor: '#8B5CF6',
       gradient: 'linear-gradient(225deg, #8B5CF6, #000)',
-      url: 'https://github.com/'
+      url: '#'
     },
     {
-      image: 'https://i.pravatar.cc/300?img=60',
+      image: demoImages[5],
       title: 'Tyler Rodriguez',
       subtitle: 'Cloud Architect',
       handle: '@tylerrod',
       borderColor: '#06B6D4',
       gradient: 'linear-gradient(135deg, #06B6D4, #000)',
-      url: 'https://aws.amazon.com/'
+      url: '#'
     }
   ];
   const data = items?.length ? items : demo;

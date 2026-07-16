@@ -27,10 +27,7 @@ function autoBind(instance: any): void {
   });
 }
 
-const DEFAULT_FONT = 'bold 30px Figtree';
-// Figtree is not guaranteed to be available on the host page, so the component
-// loads it on demand whenever the default font is used.
-const DEFAULT_FONT_URL = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap';
+const DEFAULT_FONT = 'bold 30px system-ui, sans-serif';
 
 function deriveFontFamilyFromUrl(url: string): string {
   const fileName = (url.split('/').pop() || 'custom-font').split('?')[0];
@@ -78,7 +75,7 @@ async function loadFontFromFile(url: string): Promise<string> {
 }
 
 async function loadCustomFont(fontUrl: string): Promise<string> {
-  const isStylesheet = fontUrl.includes('fonts.googleapis.com') || /\.css(\?.*)?$/i.test(fontUrl);
+  const isStylesheet = /\.css(\?.*)?$/i.test(fontUrl);
   return isStylesheet ? loadFontFromStylesheet(fontUrl) : loadFontFromFile(fontUrl);
 }
 
@@ -86,9 +83,9 @@ async function loadCustomFont(fontUrl: string): Promise<string> {
 // file) and returns a canvas-ready font string that keeps the size/weight from
 // `font` but swaps in the freshly loaded family. Falls back to `font` on error.
 async function resolveFont(font: string, fontUrl?: string): Promise<string> {
-  // Use the bundled Figtree stylesheet when the caller relies on the default
-  // font, otherwise honor the explicit `fontUrl`.
-  const effectiveUrl = fontUrl || (font === DEFAULT_FONT ? DEFAULT_FONT_URL : null);
+  // Honor explicit font URLs only. The default uses local system fonts so the
+  // component remains self-contained when copied out of the catalog.
+  const effectiveUrl = fontUrl || null;
   if (!effectiveUrl) {
     // A custom family was supplied without a URL – make sure it is ready (in
     // case the host page declares it) before we draw it to the canvas,
@@ -157,6 +154,13 @@ function createTextTexture(
   texture.image = canvas;
   return { texture, width: canvas.width, height: canvas.height };
 }
+
+const defaultGalleryImages = [
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%230f172a'/%3E%3Ccircle cx='180' cy='140' r='60' fill='%23e2e8f0'/%3E%3Cpath d='M0 430 C150 350 250 500 390 390 C520 295 640 350 800 270 L800 600 L0 600 Z' fill='%2306b6d4' opacity='.55'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23020617'/%3E%3Ccircle cx='610' cy='150' r='70' fill='%23facc15'/%3E%3Cpath d='M0 410 C130 330 260 465 410 370 C555 280 665 340 800 260 L800 600 L0 600 Z' fill='%238b5cf6' opacity='.58'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23111827'/%3E%3Ccircle cx='405' cy='150' r='64' fill='%23cbd5e1'/%3E%3Cpath d='M0 450 C175 360 270 505 430 398 C565 305 690 355 800 300 L800 600 L0 600 Z' fill='%2314b8a6' opacity='.52'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%230b1220'/%3E%3Ccircle cx='230' cy='165' r='58' fill='%23f8fafc'/%3E%3Cpath d='M0 418 C130 350 245 455 390 372 C535 288 660 325 800 245 L800 600 L0 600 Z' fill='%23f97316' opacity='.55'/%3E%3C/svg%3E",
+];
 
 interface TitleProps {
   gl: GL;
@@ -576,51 +580,51 @@ class App {
   ) {
     const defaultItems = [
       {
-        image: `https://picsum.photos/seed/1/800/600?grayscale`,
+        image: defaultGalleryImages[0],
         text: 'Bridge'
       },
       {
-        image: `https://picsum.photos/seed/2/800/600?grayscale`,
+        image: defaultGalleryImages[1],
         text: 'Desk Setup'
       },
       {
-        image: `https://picsum.photos/seed/3/800/600?grayscale`,
+        image: defaultGalleryImages[2],
         text: 'Waterfall'
       },
       {
-        image: `https://picsum.photos/seed/4/800/600?grayscale`,
+        image: defaultGalleryImages[3],
         text: 'Strawberries'
       },
       {
-        image: `https://picsum.photos/seed/5/800/600?grayscale`,
+        image: defaultGalleryImages[0],
         text: 'Deep Diving'
       },
       {
-        image: `https://picsum.photos/seed/16/800/600?grayscale`,
+        image: defaultGalleryImages[1],
         text: 'Train Track'
       },
       {
-        image: `https://picsum.photos/seed/17/800/600?grayscale`,
+        image: defaultGalleryImages[2],
         text: 'Santorini'
       },
       {
-        image: `https://picsum.photos/seed/8/800/600?grayscale`,
+        image: defaultGalleryImages[3],
         text: 'Blurry Lights'
       },
       {
-        image: `https://picsum.photos/seed/9/800/600?grayscale`,
+        image: defaultGalleryImages[0],
         text: 'New York'
       },
       {
-        image: `https://picsum.photos/seed/10/800/600?grayscale`,
+        image: defaultGalleryImages[1],
         text: 'Good Boy'
       },
       {
-        image: `https://picsum.photos/seed/21/800/600?grayscale`,
+        image: defaultGalleryImages[2],
         text: 'Coastline'
       },
       {
-        image: `https://picsum.photos/seed/12/800/600?grayscale`,
+        image: defaultGalleryImages[3],
         text: 'Palm Trees'
       }
     ];
@@ -784,7 +788,7 @@ export default function CircularGallery({
   bend = 3,
   textColor = '#ffffff',
   borderRadius = 0.05,
-  font = 'bold 30px Figtree',
+  font = DEFAULT_FONT,
   fontUrl,
   scrollSpeed = 2,
   scrollEase = 0.05
